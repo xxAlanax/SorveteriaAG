@@ -66,10 +66,6 @@ input:focus, button:focus, a:focus {
     background-color: var(--cor-botoes);
     text-decoration: none;
     color: var(--cor-texto);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .botao:hover {
@@ -121,6 +117,12 @@ input:focus, button:focus, a:focus {
     gap: 40px;
     list-style: none;
     flex-wrap: wrap;
+}
+
+.navegacao button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .deslogado {
