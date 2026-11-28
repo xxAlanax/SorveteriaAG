@@ -66,6 +66,10 @@ input:focus, button:focus, a:focus {
     background-color: var(--cor-botoes);
     text-decoration: none;
     color: var(--cor-texto);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .botao:hover {
@@ -105,11 +109,31 @@ input:focus, button:focus, a:focus {
     border-bottom: 2px solid #38a2b8;
 }
 
-.navegacao ul {
+.navegacao{
     display: flex;
     gap: 40px;
     list-style: none;
     flex-wrap: wrap;
+}
+
+.navegacao ul{
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.deslogado {
+    gap: 40px;
+}
+
+.logado {
+    gap: 20px;
+    color: var(--cor-destaque);
+}
+
+.logado button{
+    max-height: 2rem;
 }
 
 .navegacao a{
@@ -429,7 +453,7 @@ input:focus, button:focus, a:focus {
 .mensagem_erro {
     display: none;
 
-    height: 4 vh;
+    height: 4vh;
     width: 100%;
 
     color: #c0392b;

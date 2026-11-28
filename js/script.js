@@ -112,7 +112,6 @@ function mostrarCarrinho() {
 
     } else {
         mensagemVazio.style.display = "none";
-
         botaoContinuar.classList.remove("desabilitado");
         botaoContinuar.href = "Pedido.html";
     }
@@ -141,7 +140,6 @@ function diminuir(indice) {
 
 function aumentar(indice) {
     carrinho[indice].quantidade++;
-
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
 
     mostrarCarrinho();
@@ -200,9 +198,7 @@ if (formulario) {
         carrinho = [];
 
         localStorage.setItem("carrinho", JSON.stringify(carrinho));
-
         document.getElementById("itens_pedido").style.display = "none";
-
         alert("Compra finalizada!");
     });
 }
@@ -210,26 +206,34 @@ if (formulario) {
 // Buscar
 
 const busca = document.querySelector(".busca");
+const naoEncontrado = document.getElementById("sabornaoencontrado");
+
+if (naoEncontrado) {
+  naoEncontrado.style.display = "none";
+}
 
 if (busca) {
     busca.addEventListener("submit", function(event) {
         event.preventDefault();
 
-        let pesquisa = document.getElementById("pesquisa").value
-            .trim()
-            .toLowerCase();
-
+        let pesquisa = document.getElementById("pesquisa").value.trim().toLowerCase();
         let produtos = document.querySelectorAll(".produto-card");
+        let resultado = false;
 
         produtos.forEach(function(produto) {
             let nome = produto.querySelector("h2").textContent.toLowerCase();
 
             if (nome.includes(pesquisa)) {
                 produto.style.display = "";
+                resultado = true;
             } else {
                 produto.style.display = "none";
             }
         });
+
+        if (naoEncontrado) {
+            naoEncontrado.style.display = resultado ? "none" : "";
+        }
     });
 }
 
@@ -288,12 +292,8 @@ if (login) {
 
         let email = document.getElementById("email").value.trim();
         let senha = document.getElementById("senha").value;
-
         let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-
-        let usuarioEncontrado = usuarios.find(usuario =>
-            usuario.email === email && usuario.senha === senha
-        );
+        let usuarioEncontrado = usuarios.find(usuario => usuario.email === email && usuario.senha === senha);
 
         if (usuarioEncontrado) {
             sessionStorage.setItem("usuarioLogado", JSON.stringify({
@@ -302,9 +302,7 @@ if (login) {
             }));
 
             alert("Login realizado com sucesso!");
-
             window.location.href = "../index.html";
-
         } else {
             mensagemErro.textContent = "Email ou senha incorretos!";
             mensagemErro.classList.add("mostrar");
@@ -312,3 +310,35 @@ if (login) {
     });
 }
 
+// mostrar conta e sair da conta
+
+function conta() {
+    let usuario = JSON.parse(sessionStorage.getItem("usuarioLogado"));
+    let deslogado = document.getElementById("deslogado");
+    let logado = document.getElementById("logado");
+    let nome = document.getElementById("nome");
+
+    if (!deslogado || !logado || !nome) {
+        return;
+    }
+    if (usuario) {
+        deslogado.style.display = "none";
+        logado.style.display = "flex";
+        nome.textContent = usuario.nome;
+    } else {
+        deslogado.style.display = "flex";
+        logado.style.display = "none";
+    }
+}
+
+conta()
+
+const botaoSair = document.getElementById("sair");
+
+if (botaoSair) {
+    botaoSair.addEventListener("click", function() {
+        sessionStorage.removeItem("usuarioLogado");
+        conta();
+        alert("Você saiu da sua conta");
+    });
+}

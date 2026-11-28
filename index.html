@@ -14,12 +14,20 @@
         
         <nav class="navegacao">
             <ul>
-                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html">Início</a></li>
                 <li><a href="paginas/Cardapio.html">Cardápio</a></li>
                 <li><a href="paginas/Sobre.html">Sobre</a></li>
-                <li><a href="paginas/Login.html">Login</a></li>
-                <li><a href="paginas/Carrinho.html">Carrinho</a></li>
             </ul>
+
+            <div id="deslogado" class="deslogado">
+                <a href="paginas/Login.html">Login</a>
+                <a href="paginas/Carrinho.html">Carrinho</a>
+            </div>
+
+            <div id="logado" class="logado">
+                <span id="nome"></span>
+                <button id="sair" type="button" class="botao">Sair</button>
+            </div>
         </nav>
     </header>
 
