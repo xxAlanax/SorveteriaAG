@@ -316,7 +316,7 @@ function conta() {
     let usuario = JSON.parse(sessionStorage.getItem("usuarioLogado"));
     let deslogado = document.getElementById("deslogado");
     let logado = document.getElementById("logado");
-    let nome = document.getElementById("nome");
+    let nome = document.getElementById("nomeUsuario");
 
     if (!deslogado || !logado || !nome) {
         return;
